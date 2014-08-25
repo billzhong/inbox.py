@@ -9,6 +9,9 @@ try:
 except ImportError:
     from distutils.core import setup
 
+from inbox import VERSION
+
+
 settings = dict()
 
 
@@ -19,7 +22,7 @@ if sys.argv[-1] == 'publish':
 
 settings.update(
     name='inbox',
-    version='0.0.6',
+    version=VERSION,
     description='SMTP for Humans.',
     long_description=open('README.rst').read(),
     author='Kenneth Reitz',
