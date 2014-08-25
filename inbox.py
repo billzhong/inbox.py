@@ -8,6 +8,9 @@ from email.parser import Parser
 from logbook import Logger
 
 
+VERSION = '0.0.6'
+
+
 log = Logger(__name__)
 
 
