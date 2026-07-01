@@ -20,18 +20,27 @@ if TYPE_CHECKING:
 
 
 def _get_body(msg: Message) -> str:
-    """Get message body (text)."""
+    """Get message body (prefer HTML, fallback to plain)."""
     if msg.is_multipart():
         for part in msg.walk():
+            if part.get_content_type() == "text/html":
+                payload = part.get_payload(decode=True)
+                return payload.decode(
+                    part.get_content_charset("utf-8"),
+                    errors="replace",
+                )
             if part.get_content_type() == "text/plain":
-                return part.get_payload(decode=True).decode(
+                payload = part.get_payload(decode=True)
+                return payload.decode(
                     part.get_content_charset("utf-8"),
                     errors="replace",
                 )
     else:
-        return msg.get_payload(decode=True).decode(
-            msg.get_content_charset("utf-8"),
-            errors="replace",
+        payload = msg.get_payload(decode=True)
+        return (
+            payload.decode(msg.get_content_charset("utf-8"), errors="replace")
+            if payload
+            else ""
         )
 
     return ""
